@@ -44,7 +44,15 @@ export interface Project {
   stack: string[];
   scope: string;
   year: string;
-  links: { live?: string; repo: string };
+  /**
+   * Beide Felder sind optional, weil nicht jedes Projekt beides hat.
+   * Zesamme ist ein Geschenk an die Familie: das Repo bleibt privat und die
+   * Welt hinter dem Fahrkarten-Login. Statt eines toten Knopfes steht dann
+   * `linksNote` da und sagt, warum.
+   */
+  links: { live?: string; repo?: string };
+  /** Ein Satz, wenn Live oder Quellcode fehlen. Steht an der Stelle der Knöpfe. */
+  linksNote?: string;
   media: ProjectMedia;
   /** Marcel legt das in seinen READMEs selbst offen — hier konsistent dazu. */
   aiAssisted?: boolean;
@@ -85,8 +93,46 @@ export const PROJECTS: Project[] = [
     aiAssisted: true,
   },
   {
-    id: "switchforge",
+    id: "solidarity",
     index: "02",
+    title: "Solidarity",
+    tagline:
+      "Ein Geschichtsspiel für den Unterricht: Berlin 1933 bis 1938, Woche für Woche entscheiden, ob man wegsieht oder hilft.",
+    body: "Entstanden am Küchentisch mit meiner Partnerin, die Gesellschaftslehre unterrichtet, und von Anfang an gegen ihr Feedback aus dem Klassenraum gebaut. Eine Klasse führt eine kleine Widerstandsgruppe durch Berlin: Zeitung der Woche, historische Quelle, eine Begegnung mit Entscheidung, Aufträge auf der Stadtkarte, dann die Nacht, in der die Aufträge ausgespielt werden. Punkte gibt es nicht für den Sieg über den Faschismus, sondern für Solidarität: wie vielen Menschen die Gruppe beigestanden hat. Kein Konto, kein Server, kein Tracking, läuft auf den Schul-iPads.",
+    detail:
+      "Jeder Text existiert zweimal, in leichter Sprache und ausführlich mit Originalzitaten. Damit wird Sprache zu Daten: Tests prüfen Satzlänge, verbotene Zeichen und vergessene Platzhalter. Die Balance ist simuliert statt geschätzt. Eine mutige Spielweise schaffte Kapitel 1 anfangs nur in 45 Prozent der Durchläufe, nach dem Nachjustieren in 93 Prozent, und ein Test wacht über die Zahl.",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS 4",
+      "Zustand (persist)",
+      "Web Audio API",
+      "Piper TTS (Vorlesen)",
+      "Vitest",
+      "Playwright / WebKit",
+    ],
+    scope: "Serious Game · Unterricht · iPad",
+    year: "2026",
+    links: {
+      live: "https://solidarity-game.vercel.app",
+      repo: "https://github.com/MarcelFelder-git/solidarity",
+    },
+    media: {
+      image: "/projects/solidarity-01.jpg",
+      stills: [
+        "/projects/solidarity-02.jpg",
+        "/projects/solidarity-03.jpg",
+        "/projects/solidarity-04.jpg",
+      ],
+      orientation: "landscape",
+      alt: "Solidarity: Stadtkarte von Berlin mit geplanten Aufträgen und den Karten der Gefährten",
+    },
+    aiAssisted: true,
+  },
+  {
+    id: "switchforge",
+    index: "03",
     title: "SwitchForge",
     tagline:
       "Eine Tastatur, die man in 3D zusammenstellt und hört, bevor man sie kauft.",
@@ -121,8 +167,78 @@ export const PROJECTS: Project[] = [
     aiAssisted: true,
   },
   {
+    id: "hero-squad",
+    index: "04",
+    title: "Hero Squad",
+    tagline:
+      "Escape-Room für den Englischunterricht: Papier, QR-Code, iPad und ein Beamer im Flur.",
+    body: "Gebaut für den Tag der offenen Tür, Englisch Klasse 6, ein bis drei Kinder an einem Gerät, etwa 25 Minuten. Die Gruppe liest die Geschichte auf einem gedruckten Arbeitsblatt, kreuzt an und malt die Lösung in ein Raster, bis daraus ein QR-Code wird. Der Scan öffnet das Spiel auf dem iPad: acht Level Wortschatz und Simple Past, nach jedem Level bringt eine Rakete ein Ausrüstungsteil. Jedes fertige Team erscheint live auf dem Beamer in der Hall of Heroes.",
+    detail:
+      "Das QR-Raster auf dem Arbeitsblatt erzeugt ein Skript und prüft sich dabei selbst: richtig ausgemalt lesbar, leer nicht lesbar, mit einem Fehler dank Fehlerkorrektur noch lesbar. Die Radio-Aufgabe ist mit Absicht stumm, weil fünfzehn iPads in einem Raum sonst durcheinander reden.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Supabase (Realtime)",
+      "qrcode / jsQR",
+      "Web Audio API",
+      "Web Speech API",
+    ],
+    scope: "Edtech · Escape Room · Klassenraum",
+    year: "2026",
+    links: {
+      live: "https://hero-squad-escape.vercel.app",
+      repo: "https://github.com/MarcelFelder-git/hero-squad-escape",
+    },
+    media: {
+      image: "/projects/herosquad-01.jpg",
+      stills: [
+        "/projects/herosquad-02.jpg",
+        "/projects/herosquad-03.jpg",
+        "/projects/herosquad-04.jpg",
+      ],
+      orientation: "landscape",
+      alt: "Hero Squad: Startbildschirm des Escape-Room-Spiels für den Englischunterricht",
+    },
+  },
+  {
+    id: "zesamme",
+    index: "05",
+    title: "Zesamme",
+    tagline:
+      "Eine 3D-Familienwelt zwischen Köln und Velten. Einloggen per QR-Fahrkarte, ganz ohne Passwort.",
+    body: "Weihnachtsgeschenk für die Familie: eine gemeinsame Welt im Browser, die auf dem iPad genauso läuft wie am Rechner. Ein Dampfzug verbindet zwei Orte, dazwischen liegen ein Tal mit versteckten Orten, eine Plaza und Minispiele an Stationen, dazu Arena-Spiele für bis zu acht Leute gleichzeitig. Jede Person bekommt eine gedruckte Fahrkarte mit QR-Code, die Figuren sind aus echten Fotos entstanden.",
+    detail:
+      "Wie oft eine Figur ihre Position schickt, hängt an der Zahl der Leute im Raum. Jede Position kostet bei Supabase eine gesendete und n zugestellte Nachrichten, laufen alle gleichzeitig also n² pro Runde. Das Sendeintervall rechnet genau damit und bleibt unter dem Budget: zu zweit zehnmal pro Sekunde, zu acht knapp einmal.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "React Three Fiber / three.js",
+      "Rapier (Physik)",
+      "Supabase (Auth, Realtime, Storage)",
+      "Zustand",
+      "Zod",
+      "Playwright",
+    ],
+    scope: "3D · Realtime · Mobil",
+    year: "2026",
+    links: {},
+    linksNote:
+      "Geschenk an die Familie: das Repo bleibt privat, die Welt hinter dem Fahrkarten-Login. Eine ausführliche Projektseite kommt im Januar.",
+    media: {
+      image: "/projects/zesamme-01.jpg",
+      stills: [
+        "/projects/zesamme-02.jpg",
+        "/projects/zesamme-03.jpg",
+        "/projects/zesamme-04.jpg",
+      ],
+      orientation: "landscape",
+      alt: "Zesamme: der Dampfzug am verschneiten Bahnsteig von Köln Hbf",
+    },
+  },
+  {
     id: "aurora",
-    index: "03",
+    index: "06",
     title: "Aurora",
     tagline:
       "Zyklus-Tracking für zwei: eine Person trackt, eine Person unterstützt.",
@@ -157,7 +273,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "latent",
-    index: "04",
+    index: "07",
     title: "Latent",
     tagline:
       "Eine Dunkelkammer im Browser: Foto rein, Emulsion wählen, entwickeln zusehen.",
@@ -190,7 +306,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: "aufmischen",
-    index: "05",
+    index: "08",
     title: "AUFMISCHEN",
     tagline:
       "Portfolio-Engine für eine Musikproduzentin, Inhalte pflegt sie selbst.",
@@ -223,38 +339,6 @@ export const PROJECTS: Project[] = [
       alt: "AUFMISCHEN Artist-Portfolio, Startansicht",
     },
   },
-  {
-    id: "nxt-hud",
-    index: "06",
-    title: "NXT VideoGame HUD",
-    tagline:
-      "Spiele suchen, filtern und merken. Dazu ein Minigame, das dein Wissen testet.",
-    body: "Web-App zum Entdecken von Videospielen, die in Echtzeit aus der RAWG-API liest. Suche, Filter, Detailansichten und eine persönliche Watchlist mit Login. „Guess the Game“ ist als Dreingabe dazugekommen.",
-    detail:
-      "Auth mit NextAuth und Prisma, damit die Watchlist an einem echten Konto hängt statt im LocalStorage zu liegen.",
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Prisma",
-      "NextAuth",
-      "RAWG API",
-      "CSS Modules",
-    ],
-    scope: "Frontend · API-Integration · Auth",
-    year: "2026",
-    links: {
-      live: "https://02-nxt-videogame-hud.vercel.app",
-      repo: "https://github.com/MarcelFelder-git/02_nxt_videogame_hud",
-    },
-    media: {
-      image: "/projects/hud-01.jpg",
-      stills: ["/projects/hud-02.jpg", "/projects/hud-03.jpg"],
-      orientation: "landscape",
-      video: { mp4: "/projects/hud.mp4", webm: "/projects/hud.webm" },
-      alt: "NXT VideoGame HUD: Spielekatalog mit Filtern und Detailansicht",
-    },
-  },
 ];
 
 /* ================================================================== */
@@ -271,6 +355,8 @@ export const PROJECTS: Project[] = [
  */
 type ProjectText = Pick<Project, "tagline" | "body" | "detail" | "scope"> & {
   alt: string;
+  /** Nur bei den Projekten, die keinen Live- oder Repo-Link haben. */
+  linksNote?: string;
 };
 
 const EN: Record<string, ProjectText> = {
@@ -283,6 +369,15 @@ const EN: Record<string, ProjectText> = {
     scope: "Fullstack · Cloud · Mobile",
     alt: "SolarSurge dashboard with live metrics, rule conditions and history chart",
   },
+  solidarity: {
+    tagline:
+      "A history game for the classroom: Berlin 1933 to 1938, deciding week by week whether to look away or help.",
+    body: "This one started at the kitchen table. My partner teaches social studies and wanted something her classes could play on the school iPads, so it was shaped by classroom feedback from day one. A class leads a small resistance group through Berlin: the newspaper of the week, a historical source, an encounter with a decision, missions planned on a map, then a night where those missions play out. The score isn't beating fascism, it's solidarity: how many people the group stood by. No accounts, no server, no tracking.",
+    detail:
+      "Every text exists twice, in plain language and in a fuller version with original quotes. That turns language into data: tests check sentence length, forbidden characters and leftover placeholders. The balance is simulated, not guessed. A bold playstyle finished chapter 1 in only 45 percent of runs at first, 93 percent after retuning, and a test now guards that number.",
+    scope: "Serious game · Classroom · iPad",
+    alt: "Solidarity: map of Berlin with planned missions and the cards of your companions",
+  },
   switchforge: {
     tagline:
       "A keyboard you build in 3D and hear before you buy it.",
@@ -291,6 +386,26 @@ const EN: Record<string, ProjectText> = {
       "Pricing runs on client and server from the same pricing.ts; the client only ever sends option IDs. The Stripe webhook is idempotent: the event id is stored before processing and removed again on failure. Otherwise one retry turns into three orders.",
     scope: "Fullstack · 3D · Payments",
     alt: "SwitchForge: 3D configurator for a mechanical keyboard with live pricing",
+  },
+  "hero-squad": {
+    tagline:
+      "An escape room for English class: paper, a QR code, an iPad and a beamer in the hallway.",
+    body: "Built for the school's open day, English year 6, one to three kids on a device, about 25 minutes. The group reads the story on a printed worksheet, ticks the answers and colours them into a grid until it turns into a QR code. Scanning it opens the game on the iPad: eight levels of vocabulary and simple past, and after each one a rocket drops a piece of gear. Every team that finishes shows up live on the beamer in the Hall of Heroes.",
+    detail:
+      "A script generates the QR grid on the worksheet and checks itself while doing it: solved correctly it scans, blank it doesn't, and with one mistake the error correction still gets it through. The radio task is silent on purpose, because fifteen iPads in one room would otherwise all talk over each other.",
+    scope: "Edtech · Escape room · Classroom",
+    alt: "Hero Squad: title screen of the escape room game for English class",
+  },
+  zesamme: {
+    tagline:
+      "A 3D world for my family, between Cologne and Velten. You log in with a QR ticket, no password.",
+    body: "A Christmas present: a shared world in the browser that runs on an iPad as well as it does on a desktop. A steam train connects two places, and in between there's a valley with hidden spots, a plaza, minigames at stations around the world and arena games for up to eight people at once. Everyone got a printed ticket with a QR code, and the characters were built from real photos.",
+    detail:
+      "How often a character sends its position depends on how many people are in the room. Every position costs Supabase one message sent and n delivered, so if everyone walks at once that's n² per round. The send interval does exactly that maths and stays under budget: ten times a second for two people, just under once a second for eight.",
+    scope: "3D · Realtime · Mobile",
+    alt: "Zesamme: the steam train at the snowed-in platform of Cologne main station",
+    linksNote:
+      "A present for my family, so the repo stays private and the world stays behind the ticket login. A proper project page is coming in January.",
   },
   aurora: {
     tagline: "Cycle tracking for two: one person tracks, one person supports.",
@@ -317,15 +432,6 @@ const EN: Record<string, ProjectText> = {
       "Sanity as a headless CMS separates editing from presentation: she changes tour dates without anyone needing to deploy.",
     scope: "Commissioned · Headless CMS",
     alt: "AUFMISCHEN artist portfolio, start view",
-  },
-  "nxt-hud": {
-    tagline:
-      "Search, filter and save games. Plus a mini game that tests what you know.",
-    body: "Web app for discovering video games, reading live from the RAWG API. Search, filters, detail views and a personal watchlist with login. 'Guess the Game' came in as a bonus.",
-    detail:
-      "Auth with NextAuth and Prisma, so the watchlist belongs to a real account instead of living in LocalStorage.",
-    scope: "Frontend · API integration · Auth",
-    alt: "NXT VideoGame HUD: game catalogue with filters and detail view",
   },
 };
 

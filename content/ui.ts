@@ -16,11 +16,11 @@ const de = {
   meta: {
     title: "Marcel Felder · Frontend-Entwickler (React, Next.js, TypeScript)",
     description:
-      "Frontend-Entwickler aus Köln, auf dem Weg zum Fullstack. Sechs gebaute Projekte mit Live-Deployment und Quellcode, dazu dreizehn Jahre Tontechnik und sechseinhalb Jahre Bauingenieurwesen als Fundament.",
+      "Frontend-Entwickler aus Köln, auf dem Weg zum Fullstack. Acht gebaute Projekte, von einer Solarsteuerung über einen 3D-Konfigurator bis zu Lernspielen für die Schule, dazu dreizehn Jahre Tontechnik und sechseinhalb Jahre Bauingenieurwesen als Fundament.",
     ogDescription:
-      "Sechs gebaute Projekte mit Live-Deployment und Quellcode. Diese Seite: Next.js 15, TypeScript, React Three Fiber, ohne UI-Bibliothek und ohne fertiges Theme.",
+      "Acht gebaute Projekte, vom Fullstack-Dashboard bis zum Geschichtsspiel für den Unterricht. Diese Seite: Next.js 15, TypeScript, React Three Fiber, ohne UI-Bibliothek und ohne fertiges Theme.",
     ogAlt:
-      "Marcel Felder, Frontend-Entwickler. Sechs gebaute Projekte mit Live-Deployment und Quellcode.",
+      "Marcel Felder, Frontend-Entwickler. Acht gebaute Projekte, vom Fullstack-Dashboard bis zum Geschichtsspiel für den Unterricht.",
     ogSub:
       "Frontend-Entwickler mit React, Next.js und TypeScript. Vorher dreizehn Jahre Tontechnik und sechseinhalb Jahre Bauingenieurwesen.",
     ogCity: "Köln",
@@ -39,7 +39,7 @@ const de = {
   hero: {
     // Der Eyebrow ist der Beweis: das, was ein Recruiter zuerst sucht,
     // klein und sachlich ueber dem Namen.
-    eyebrow: "Sechs Projekte · alle live · alle mit Quellcode",
+    eyebrow: "Acht Projekte · Fullstack, 3D und Lernspiele für die Schule",
     cta: "Projekte ansehen",
     cv: "Lebenslauf",
     footLeft: "Scrollen bewegt die Kamera",
@@ -48,7 +48,7 @@ const de = {
   },
   showcase: {
     label: "Projekte",
-    count: (n: string) => `${n} Stück · alle im Repo`,
+    count: (n: string) => `${n} Stück · vom Dashboard bis zum Klassenraum`,
     heading: "Gebaut, deployt, nachlesbar.",
     highlight: "nachlesbar",
     sub: "Scrollen fährt durch den Korridor. Jedes Gerät an der Wand ist ein Projekt.",
@@ -102,7 +102,7 @@ const de = {
     groups: { nav: "Navigation", audio: "Audio", system: "System" },
     hints: {
       start: "Zum Anfang",
-      projects: "Sechs Projekte, Fahrt durch den Korridor",
+      projects: "Acht Projekte, Fahrt durch den Korridor",
       profile: "Fundament, Werdegang, Stack",
       code: "Kapitel 01 · Komponenten-Matrix",
       signal: "Kapitel 02 · Chladni-Platte",
@@ -127,11 +127,11 @@ const en: UI = {
   meta: {
     title: "Marcel Felder · Frontend Developer (React, Next.js, TypeScript)",
     description:
-      "Frontend developer from Cologne, heading towards fullstack. Six built projects, all live with source code, on top of thirteen years of audio engineering and six and a half years of structural engineering.",
+      "Frontend developer from Cologne, heading towards fullstack. Eight built projects, from a solar controller to a 3D configurator to learning games for school, on top of thirteen years of audio engineering and six and a half years of structural engineering.",
     ogDescription:
-      "Six built projects, all live with source code. This page: Next.js 15, TypeScript, React Three Fiber, no UI library, no ready-made theme.",
+      "Eight built projects, from a fullstack dashboard to a history game for the classroom. This page: Next.js 15, TypeScript, React Three Fiber, no UI library, no ready-made theme.",
     ogAlt:
-      "Marcel Felder, frontend developer. Six built projects, all live with source code.",
+      "Marcel Felder, frontend developer. Eight built projects, from a fullstack dashboard to a history game for the classroom.",
     ogSub:
       "Frontend developer working with React, Next.js and TypeScript. Before that: thirteen years of audio engineering and six and a half of structural engineering.",
     ogCity: "Cologne",
@@ -148,7 +148,7 @@ const en: UI = {
     switchShort: "DE",
   },
   hero: {
-    eyebrow: "Six projects · all live · all with source code",
+    eyebrow: "Eight projects · fullstack, 3D and learning games for school",
     cta: "See the projects",
     cv: "CV",
     footLeft: "Scrolling moves the camera",
@@ -157,7 +157,7 @@ const en: UI = {
   },
   showcase: {
     label: "Projects",
-    count: (n: string) => `${n} of them · all on GitHub`,
+    count: (n: string) => `${n} of them · from dashboard to classroom`,
     heading: "Built, deployed, readable.",
     highlight: "readable",
     sub: "Scrolling takes you down the corridor. Every device on the wall is a project.",
@@ -211,7 +211,7 @@ const en: UI = {
     groups: { nav: "Navigation", audio: "Audio", system: "System" },
     hints: {
       start: "Back to the top",
-      projects: "Six projects, a ride down the corridor",
+      projects: "Eight projects, a ride down the corridor",
       profile: "Foundation, background, stack",
       code: "Chapter 01 · component matrix",
       signal: "Chapter 02 · Chladni plate",

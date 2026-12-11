@@ -372,25 +372,17 @@ function ProjectIndex() {
             Rest der Seite, statt Klartext mit Mittelpunkten. */}
         <ul className="grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, i) => (
-            <li key={project.id} className="bg-paper">
-              <a
-                href={project.links.live ?? project.links.repo}
-                target="_blank"
-                rel="noreferrer noopener"
-                // Jede zweite Zelle zieht beim Hover den Zweitakzent,
-                // damit beide Farben im Raster vorkommen, ohne dass es
-                // bunt wird.
-                data-alt={i % 2 === 1 ? "" : undefined}
-                className="group flex h-full flex-col p-7 transition-colors hover:bg-raise sm:p-8 lg:p-9"
-              >
+            <RegisterCell key={project.id} project={project} alt={i % 2 === 1}>
                 <span className="flex items-start justify-between gap-3">
                   <span className="font-mono text-[11px] tracking-[0.08em] text-accent group-data-[alt]:group-hover:text-accent-alt">
                     {project.index}
                   </span>
-                  <ArrowUpRight
-                    className="size-4 shrink-0 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-data-[alt]:group-hover:text-accent-alt"
-                    strokeWidth={1.75}
-                  />
+                  {(project.links.live ?? project.links.repo) && (
+                    <ArrowUpRight
+                      className="size-4 shrink-0 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-data-[alt]:group-hover:text-accent-alt"
+                      strokeWidth={1.75}
+                    />
+                  )}
                 </span>
                 <span className="mt-4 text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink">
                   {project.title}
@@ -408,12 +400,54 @@ function ProjectIndex() {
                     </span>
                   ))}
                 </span>
-              </a>
-            </li>
+            </RegisterCell>
           ))}
         </ul>
       </div>
     </div>
+  );
+}
+
+/* ================================================================== */
+
+/**
+ * Eine Zelle im Register. Zesamme hat weder Live-Adresse noch oeffentliches
+ * Repo, und ein <a> ohne href ist kein Link, sondern eine Falle: der Fokus
+ * springt hinein, die Tastatur loest nichts aus. Ohne Ziel wird daraus
+ * deshalb ein <div>, das sich nur noch nicht wie ein Knopf anfuehlt.
+ */
+function RegisterCell({
+  project,
+  alt,
+  children,
+}: {
+  project: Project;
+  alt: boolean;
+  children: React.ReactNode;
+}) {
+  const href = project.links.live ?? project.links.repo;
+  // Jede zweite Zelle zieht beim Hover den Zweitakzent, damit beide Farben
+  // im Raster vorkommen, ohne dass es bunt wird.
+  const shared = {
+    "data-alt": alt ? "" : undefined,
+    className: "group flex h-full flex-col p-7 transition-colors sm:p-8 lg:p-9",
+  };
+  return (
+    <li className="bg-paper">
+      {href ? (
+        <a
+          {...shared}
+          className={`${shared.className} hover:bg-raise`}
+          href={href}
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          {children}
+        </a>
+      ) : (
+        <div {...shared}>{children}</div>
+      )}
+    </li>
   );
 }
 
@@ -443,17 +477,29 @@ function ProjectLinks({
           wenn einem der Rahmen zu eng wird. Zwei Schaltflaechen
           nebeneinander, die auf dieselbe URL zeigen, sind eine Entscheidung,
           die niemand treffen will. */}
-      <a
-        href={project.links.repo}
-        target="_blank"
-        rel="noreferrer noopener"
-        className="invert-hover flex items-center gap-2 border border-rule px-4 py-2.5 text-sm text-mute"
-      >
-        <Code2 className="size-4" strokeWidth={1.75} />
-        {t.showcase.source}
-      </a>
-      {!project.links.live && (
-        <span className="meta">{t.showcase.noDeploy}</span>
+      {project.links.repo && (
+        <a
+          href={project.links.repo}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="invert-hover flex items-center gap-2 border border-rule px-4 py-2.5 text-sm text-mute"
+        >
+          <Code2 className="size-4" strokeWidth={1.75} />
+          {t.showcase.source}
+        </a>
+      )}
+      {/* Fehlt ein Link, soll nicht einfach nichts dastehen. `linksNote`
+          sagt in einem Satz, warum - das ist die ehrlichere Antwort als
+          ein Knopf, der auf eine Anmeldemaske fuehrt. */}
+      {/* Bewusst nicht `.meta`: das schreibt in 10-px-Versalien mit viel
+          Sperrung, was bei einem Label geht und bei zwei Saetzen nicht
+          mehr zu lesen ist. */}
+      {project.linksNote ? (
+        <span className="w-full max-w-[52ch] text-[13px] leading-relaxed text-mute">
+          {project.linksNote}
+        </span>
+      ) : (
+        !project.links.live && <span className="meta">{t.showcase.noDeploy}</span>
       )}
       {project.aiAssisted && (
         <span className="meta w-full pt-1">

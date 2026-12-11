@@ -35,7 +35,7 @@ the 3D scene.
 
 A one-page portfolio in German and English. The hero is a dependency graph
 with light travelling through its edges. Scrolling drives a camera down a
-corridor where six projects hang as devices, a monitor for web apps and a
+corridor where eight projects hang as devices, a monitor for web apps and a
 phone for mobile apps, each cycling through real screenshots. Below that, a
 profile section with three chapters, one per discipline, and a contact block
 with a downloadable CV.
@@ -75,7 +75,7 @@ measured contrast, adaptive quality tiers, nothing invented in the content.
   normalised, damped weight per section; every model fades in on its own
   weight, and the same weights blend the camera stations and the colour
   climate. There is no cut anywhere, only mixes.
-- **Project corridor.** Six projects as devices on the walls of a tunnel,
+- **Project corridor.** Eight projects as devices on the walls of a tunnel,
   monitor or phone depending on orientation, with cycling stills and a card
   that switches side and height per station. Below it a plain index, so
   every project is reachable by keyboard without the ride.
@@ -159,7 +159,7 @@ around 115 kB with the 3D chain loading afterwards.
 
 | Part                        | Status                                                                                                   |
 | --------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Projects                    | **Real.** Six deployed projects with source; texts come from their READMEs, screenshots from the apps     |
+| Projects                    | **Real.** Eight built projects, seven of them deployed with source; texts come from their READMEs, screenshots from the apps |
 | Résumé and contact          | **Real.** Content matches the CV that is downloadable on the page; nothing is invented                    |
 | FFT and audio               | **Real.** Synthesised in the browser, analysed live; the plate reacts one frame behind the sound          |
 | Chladni pattern             | **Model, not physics.** A standing-wave formula (angular order × radial cosine) plus a travelling wave; the sand follows only the standing part, because a travelling wave has no fixed nodes |
@@ -225,7 +225,7 @@ Useful while working on it:
 node scripts/check-contrast.mjs   # every text token against every scene ground
 ```
 
-Content lives in `content/`: `projects.ts` (six projects, English texts at
+Content lives in `content/`: `projects.ts` (eight projects, English texts at
 the bottom), `resume.ts` / `resume.en.ts` (chapters, manifest, background),
 `site.ts` (contact, availability, CV paths), `ui.ts` (every label in both
 languages, typed against the German object so nothing can go missing).

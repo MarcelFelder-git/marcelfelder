@@ -202,7 +202,7 @@ function buildCommands(c: Content): Cmd[] {
         "",
         ...PROJECTS.map(
           (p) =>
-            `  ${p.index}  ${p.title.padEnd(20)} ${p.links.live ?? p.links.repo}`,
+            `  ${p.index}  ${p.title.padEnd(20)} ${p.links.live ?? p.links.repo ?? "(privat)"}`,
         ),
       ]),
   },
