@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, FileDown } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { useContent } from "@/lib/content";
 import { SplitHeading } from "@/components/motion/primitives";
 import { EASE_OUT } from "@/lib/motion";
@@ -19,7 +19,7 @@ import { EASE_OUT } from "@/lib/motion";
  * wissen will. Inhalt in content/site.ts.
  */
 export function Hero() {
-  const { PROFILE, HERO_FACTS, CV_PATH, CV_FILE, t } = useContent();
+  const { PROFILE, HERO_FACTS, t } = useContent();
 
   // Der Hero faehrt beim Scrollen langsamer weg als die Seite und blendet
   // aus - dadurch uebernimmt die 3D-Szene die Buehne, statt dass Text und
@@ -142,17 +142,6 @@ export function Hero() {
               className="size-4 transition-transform group-hover:translate-y-0.5"
               strokeWidth={2}
             />
-          </a>
-          {/* Zweiter Weg, bewusst leiser: wer nur den Lebenslauf will,
-              soll ihn hier finden, ohne die Fahrt zu machen. Der
-              Recruiter im Gutachten hat genau das gesucht. */}
-          <a
-            href={CV_PATH}
-            download={CV_FILE}
-            className="flex items-center gap-2 border border-rule px-5 py-3 text-sm text-ink transition-colors hover:border-ink"
-          >
-            {t.hero.cv}
-            <FileDown className="size-4" strokeWidth={1.75} />
           </a>
         </motion.div>
       </motion.div>

@@ -41,7 +41,6 @@ const de = {
     // klein und sachlich ueber dem Namen.
     eyebrow: "Acht Projekte · Fullstack, 3D und Lernspiele für die Schule",
     cta: "Projekte ansehen",
-    cv: "Lebenslauf",
     footLeft: "Scrollen bewegt die Kamera",
     footRight: ["Signale laufen", "durch den Graphen"],
     highlight: ["Felder"],
@@ -74,7 +73,7 @@ const de = {
     highlight: ["System."],
     location: "Standort",
     available: "Verfügbar",
-    cv: "Lebenslauf (PDF)",
+    cvOnRequest: "Lebenslauf gern auf Anfrage.",
     top: "Zurück nach oben",
     footer:
       "Gebaut mit Next.js, Three.js und der Web Audio API, im Pair-Programming mit Claude Code.",
@@ -114,7 +113,6 @@ const de = {
       projectsList: "Alle Projekte mit Live-Adresse",
       stack: "Technologie-Stack ausgeben",
       chapters: "Kapitelübersicht",
-      cv: "Lebenslauf als PDF",
       email: "Kontaktadresse kopieren",
       open: (label: string) => `${label} in neuem Tab`,
     },
@@ -150,7 +148,6 @@ const en: UI = {
   hero: {
     eyebrow: "Eight projects · fullstack, 3D and learning games for school",
     cta: "See the projects",
-    cv: "CV",
     footLeft: "Scrolling moves the camera",
     footRight: ["Signals travel", "through the graph"],
     highlight: ["Felder"],
@@ -183,7 +180,7 @@ const en: UI = {
     highlight: ["system."],
     location: "Based in",
     available: "Available",
-    cv: "CV (PDF)",
+    cvOnRequest: "CV available on request.",
     top: "Back to top",
     footer:
       "Built with Next.js, Three.js and the Web Audio API, pair-programming with Claude Code.",
@@ -223,7 +220,6 @@ const en: UI = {
       projectsList: "All projects with live URLs",
       stack: "Print the tech stack",
       chapters: "Chapter overview",
-      cv: "CV as PDF",
       email: "Copy the email address",
       open: (label: string) => `${label} in a new tab`,
     },

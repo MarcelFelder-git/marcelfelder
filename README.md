@@ -37,8 +37,7 @@ A one-page portfolio in German and English. The hero is a dependency graph
 with light travelling through its edges. Scrolling drives a camera down a
 corridor where eight projects hang as devices, a monitor for web apps and a
 phone for mobile apps, each cycling through real screenshots. Below that, a
-profile section with three chapters, one per discipline, and a contact block
-with a downloadable CV.
+profile section with three chapters, one per discipline, and a contact block.
 
 Scope is deliberately small: one page, no CMS, no backend beyond a tiny JSON
 route. The goal is to show **frontend depth** (real-time 3D, audio synthesis,
@@ -90,7 +89,7 @@ measured contrast, adaptive quality tiers, nothing invented in the content.
   low-pass and a delay bus, five faders normalised to 0..1, an analyser read
   once per frame. The filter frequency tints the light of the whole page.
 - **Command palette** (`Ctrl K` / `⌘ K`, or the button in the header):
-  navigation, audio, `cat resume`, `ls projects`, `download cv`, `open github`.
+  navigation, audio, `cat resume`, `ls projects`, `open github`.
 - **Two languages, two addresses.** German on `/`, English on `/en`, each
   with its own metadata and preview image, linked by `hreflang`. No
   browser-language redirect, on purpose.
@@ -160,7 +159,7 @@ around 115 kB with the 3D chain loading afterwards.
 | Part                        | Status                                                                                                   |
 | --------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Projects                    | **Real.** Eight built projects, seven of them deployed with source; texts come from their READMEs, screenshots from the apps |
-| Résumé and contact          | **Real.** Content matches the CV that is downloadable on the page; nothing is invented                    |
+| Résumé and contact          | **Real.** Dates, roles and skills are my own; nothing is invented                                        |
 | FFT and audio               | **Real.** Synthesised in the browser, analysed live; the plate reacts one frame behind the sound          |
 | Chladni pattern             | **Model, not physics.** A standing-wave formula (angular order × radial cosine) plus a travelling wave; the sand follows only the standing part, because a travelling wave has no fixed nodes |
 | Space frame deformation     | **Influence function, not FEM.** A Gaussian around the load point times a support mask; members are coloured from the resulting length change |
@@ -227,7 +226,7 @@ node scripts/check-contrast.mjs   # every text token against every scene ground
 
 Content lives in `content/`: `projects.ts` (eight projects, English texts at
 the bottom), `resume.ts` / `resume.en.ts` (chapters, manifest, background),
-`site.ts` (contact, availability, CV paths), `ui.ts` (every label in both
+`site.ts` (contact, availability), `ui.ts` (every label in both
 languages, typed against the German object so nothing can go missing).
 
 ## Live Demo

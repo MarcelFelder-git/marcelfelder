@@ -310,7 +310,7 @@ export const PROJECTS: Project[] = [
     title: "AUFMISCHEN",
     tagline:
       "Portfolio-Engine für eine Musikproduzentin, Inhalte pflegt sie selbst.",
-    body: "Auftragsarbeit für eine Produzentin aus Frankfurt und Berlin. Headless-Architektur: Musik, Audioreferenzen, Tourdaten und Biografie liegen in einem CMS, das Frontend liefert sie schnell aus.",
+    body: "Portfolio-Website für eine Musikproduzentin aus dem Bekanntenkreis. Headless-Architektur: Musik, Audioreferenzen, Tourdaten und Biografie liegen in einem CMS, das Frontend liefert sie schnell aus.",
     detail:
       "Sanity als Headless CMS trennt Redaktion und Darstellung: sie ändert Tourdaten, ohne dass ein Deploy nötig ist.",
     stack: [
@@ -321,7 +321,7 @@ export const PROJECTS: Project[] = [
       "CSS Modules",
       "Vercel",
     ],
-    scope: "Auftragsarbeit · Headless CMS",
+    scope: "Eigenes Projekt · Headless CMS",
     year: "2026",
     links: {
       live: "https://next-aufmischen-portfolio-v03.vercel.app",
@@ -427,10 +427,10 @@ const EN: Record<string, ProjectText> = {
   aufmischen: {
     tagline:
       "Portfolio engine for a music producer. She keeps the content up to date herself.",
-    body: "Commissioned work for a producer based in Frankfurt and Berlin. Headless architecture: music, audio references, tour dates and bio live in a CMS, the frontend serves them fast.",
+    body: "Portfolio site for a music producer I know. Headless architecture: music, audio references, tour dates and bio live in a CMS, the frontend serves them fast.",
     detail:
       "Sanity as a headless CMS separates editing from presentation: she changes tour dates without anyone needing to deploy.",
-    scope: "Commissioned · Headless CMS",
+    scope: "Personal project · Headless CMS",
     alt: "AUFMISCHEN artist portfolio, start view",
   },
 };

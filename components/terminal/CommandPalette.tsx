@@ -73,7 +73,7 @@ function jump(id: string, block: ScrollLogicalPosition = "start") {
  * dann was hoeren, dann was nachlesen.
  */
 function buildCommands(c: Content): Cmd[] {
-  const { PROJECTS, CHAPTERS, RESUME_LINES, STACK_MARQUEE, CONTACT_EMAIL, SOCIALS, CV_PATH, CV_FILE } = c;
+  const { PROJECTS, CHAPTERS, RESUME_LINES, STACK_MARQUEE, CONTACT_EMAIL, SOCIALS } = c;
   const h = c.t.palette.hints;
   const g = c.t.palette.groups;
   return [
@@ -233,20 +233,6 @@ function buildCommands(c: Content): Cmd[] {
           (ch) => `  ${ch.index}  ${ch.label.padEnd(10)} ${ch.caption}`,
         ),
       ]),
-  },
-  {
-    id: "download cv",
-    label: "download cv",
-    hint: h.cv,
-    group: g.system,
-    Icon: FileText,
-    run: (c) => {
-      const a = document.createElement("a");
-      a.href = CV_PATH;
-      a.download = CV_FILE;
-      a.click();
-      c.close();
-    },
   },
   {
     id: "copy email",

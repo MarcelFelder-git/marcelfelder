@@ -13,17 +13,12 @@
  */
 export const CONTACT_EMAIL = "marcel.felder.bln@gmail.com";
 
-/**
- * Der Lebenslauf zum Herunterladen.
- *
- * Der meistgenannte Punkt im Recruiter-Gutachten: Firma, Zeitraum, Rolle
- * in zehn Sekunden, nicht aus Fliesstext gefiltert. Die Datei liegt unter
- * public/lebenslauf und enthaelt keine Adresse und keine Telefonnummer -
- * nur das, was ohnehin auf der Seite steht.
+/*
+ * Hier lag frueher der Lebenslauf zum Herunterladen. Er ist raus: die
+ * Unterlagen werden pro Stelle zugeschnitten, und eine allgemeine PDF,
+ * die unbemerkt veraltet, ist schlechter als gar keine. Wer ihn will,
+ * schreibt eine Mail.
  */
-export const CV_PATH = "/lebenslauf/Marcel-Felder-Lebenslauf.pdf";
-export const CV_PATH_EN = "/lebenslauf/Marcel-Felder-CV-EN.pdf";
-export const CV_FILE = { de: "Marcel-Felder-Lebenslauf.pdf", en: "Marcel-Felder-CV-EN.pdf" } as const;
 
 /**
  * Die nuechterne Zeile unter der Headline.

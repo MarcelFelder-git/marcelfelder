@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, FileDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal, SplitHeading } from "@/components/motion/primitives";
 import { useContent } from "@/lib/content";
 import { EASE_OUT } from "@/lib/motion";
@@ -11,7 +11,7 @@ import { EASE_OUT } from "@/lib/motion";
  * hierher gescrollt hat, soll nicht nach einem Kontaktformular suchen.
  */
 export function Outro() {
-  const { CHAPTERS, CONTACT_EMAIL, CONTACT_FACTS, CV_PATH, CV_FILE, SOCIALS, t } =
+  const { CHAPTERS, CONTACT_EMAIL, CONTACT_FACTS, SOCIALS, t } =
     useContent();
   return (
     <footer
@@ -61,6 +61,10 @@ export function Outro() {
             <ArrowUpRight className="size-6" strokeWidth={1.75} />
           </motion.span>
         </a>
+        {/* Statt eines Knopfes, der eine allgemeine PDF herunterlaedt:
+            die Unterlagen werden pro Stelle zugeschnitten, also fuehrt
+            der Weg ueber dieselbe Mailadresse darueber. */}
+        <p className="mt-3 text-[15px] text-mute">{t.closing.cvOnRequest}</p>
       </Reveal>
 
       {/* Fakten, die ein Recruiter als erstes sucht. Was nicht gesetzt
@@ -127,16 +131,6 @@ export function Outro() {
           zeigt, ist schlechter als kein Knopf. */}
       <Reveal delay={0.2}>
         <div className="mt-12 flex flex-wrap gap-3">
-          {/* Zuerst der Lebenslauf: das ist die Datei, die ein Recruiter
-              weiterleitet. GitHub und LinkedIn sind Nachschlagewerke. */}
-          <a
-            href={CV_PATH}
-            download={CV_FILE}
-            className="flex items-center gap-2 bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform hover:-translate-y-px"
-          >
-            {t.closing.cv}
-            <FileDown className="size-4" strokeWidth={1.75} />
-          </a>
           {SOCIALS.filter((s) => s.href).map((s) => (
             <a
               key={s.label}

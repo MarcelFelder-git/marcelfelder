@@ -20,9 +20,6 @@ import {
   CONTACT_EMAIL,
   CONTACT_FACTS,
   CONTACT_FACTS_EN,
-  CV_FILE,
-  CV_PATH,
-  CV_PATH_EN,
   HERO_FACTS,
   HERO_FACTS_EN,
   SOCIALS,
@@ -62,8 +59,6 @@ export function contentFor(locale: Locale) {
     },
     CONTACT_EMAIL,
     SOCIALS,
-    CV_PATH: en ? CV_PATH_EN : CV_PATH,
-    CV_FILE: CV_FILE[locale],
     t: UI_TEXT[locale] as UI,
   };
 }
