@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
         "/projects/zesamme-04.jpg",
       ],
       orientation: "landscape",
-      alt: "Zesamme: der Dampfzug am verschneiten Bahnsteig von Köln Hbf",
+      alt: "Zesamme: der Veltener Dorfplatz am Abend, Weihnachtsbaum und Lichterketten im Schnee",
     },
   },
   {
@@ -403,7 +403,7 @@ const EN: Record<string, ProjectText> = {
     detail:
       "How often a character sends its position depends on how many people are in the room. Every position costs Supabase one message sent and n delivered, so if everyone walks at once that's n² per round. The send interval does exactly that maths and stays under budget: ten times a second for two people, just under once a second for eight.",
     scope: "3D · Realtime · Mobile",
-    alt: "Zesamme: the steam train at the snowed-in platform of Cologne main station",
+    alt: "Zesamme: the village square in Velten at night, Christmas tree and fairy lights in the snow",
     linksNote:
       "A present for my family, so the repo stays private and the world stays behind the ticket login. A proper project page is coming in January.",
   },
