@@ -93,6 +93,13 @@ measured contrast, adaptive quality tiers, nothing invented in the content.
 - **Two languages, two addresses.** German on `/`, English on `/en`, each
   with its own metadata and preview image, linked by `hreflang`. No
   browser-language redirect, on purpose.
+- **A different layout below 900 px, not a squeezed one.** The corridor puts
+  its text card over the screenshot; on a phone that covers the one thing
+  you came to see, and it still loads all 32 screenshots as textures. Narrow
+  screens get a gallery instead: one project per section, the shot first and
+  full width, the other views to swipe, each image loaded only when it comes
+  near the viewport. That takes the first load on a phone from 2585 kB to
+  713 kB.
 - **Adaptive quality.** Two tiers. A known-weak GPU starts low; otherwise a
   frame-rate monitor drops the tier if it stays under 45 fps. Low means
   DPR 1, no multisampling, no chromatic aberration.

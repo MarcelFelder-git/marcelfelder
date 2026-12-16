@@ -26,6 +26,7 @@ import { GROUND, RIM, blend } from "@/lib/scene/palette";
 import { tunnelExit } from "@/lib/scene/tunnel";
 import { useSceneLoad } from "@/lib/store/useSceneLoad";
 import { guessTier, useQuality } from "@/lib/store/useQuality";
+import { isCompactViewport } from "@/hooks/useCompactLayout";
 
 /**
  * Die Szene liegt vollflaechig HINTER der Seite, nicht in einer Kachel
@@ -272,6 +273,9 @@ export default function BackgroundScene() {
   }, [setTier]);
 
   const mobile = typeof window !== "undefined" && window.innerWidth < 768;
+  // Einmal beim Mount und nicht pro Render: ein Drehen des Telefons soll
+  // nicht mitten im Besuch den Korridor nachladen.
+  const [compactViewport] = useState(isCompactViewport);
   // DPR gedeckelt: auf einem 3x-Display waere der Fuellratenbedarf
   // neunmal so hoch, sichtbar besser wird es nicht. Auf dem Telefon
   // enger, weil dort Bloom und Chromatic Aberration ueber das ganze
@@ -362,7 +366,20 @@ export default function BackgroundScene() {
           <StructureMode />
           <SignalMode />
           <CodeMode />
-          <TunnelMode />
+          {/* Der Korridor faellt auf schmalen Schirmen weg.
+              Dort uebernimmt die Galerie im DOM (CompactShowcase), also
+              wuerde er nie ins Bild kommen - er haette aber trotzdem alle
+              zweiunddreissig Screenshots als Texturen geladen. Gemessen
+              waren das rund zwei Megabyte ueber Mobilfunk fuer Bilder,
+              die niemand zu sehen bekommt, dazu die Geometrie des Gangs.
+              Die Szene selbst bleibt: Hero und Kapitel sind der Teil, der
+              auch auf dem Telefon traegt.
+
+              Die Frage wird hier sofort beantwortet und nicht erst im
+              Effekt. Diese Datei laedt mit `ssr: false`, es gibt also
+              keinen Abgleich mit dem Server - und einen Frame zu spaet
+              waere zu spaet, dann laufen die Anfragen schon. */}
+          {compactViewport ? null : <TunnelMode />}
         </Deferred>
         <Rig />
 

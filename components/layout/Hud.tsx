@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { sceneState } from "@/lib/scene/state";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useModifierKey } from "@/hooks/useModifierKey";
+import { useCoarsePointer } from "@/hooks/useCompactLayout";
 import { usePalette } from "@/lib/store/usePalette";
 import { useT } from "@/lib/content";
 import { localePath, useLocale } from "@/lib/i18n";
@@ -123,6 +124,7 @@ export function Hud() {
   const barRef = useRef<HTMLDivElement>(null);
   const readoutRef = useRef<HTMLSpanElement>(null);
   const modifier = useModifierKey();
+  const coarse = useCoarsePointer();
   const togglePalette = usePalette((s) => s.toggle);
   const t = useT();
   const locale = useLocale();
@@ -183,15 +185,22 @@ export function Hud() {
           </span>
           {/* Ein Schalter, kein Schild: oeffnet die Palette auch ohne
               Tastatur. Beschriftet mit der Taste dieses Rechners, und
-              erst nach dem Mount - vorher ist nicht bekannt, welche. */}
+              erst nach dem Mount - vorher ist nicht bekannt, welche.
+
+              Auf einem Telefon gibt es diese Taste nicht. Eine
+              Tastenkappe "Strg K" ueber einem Touchscreen ist ein
+              Versprechen, das das Geraet nicht halten kann; der Knopf
+              heisst dort, was er tut. */}
           <button
             type="button"
             onClick={togglePalette}
             aria-label={t.nav.paletteOpen}
-            className="pointer-events-auto border border-rule bg-paper px-2 py-1 font-mono text-[10px] text-mute transition-colors hover:border-ink hover:text-ink"
+            className="pointer-events-auto min-h-9 border border-rule bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-mute transition-colors hover:border-ink hover:text-ink"
           >
-            {modifier ? (
-              <kbd className="font-mono">
+            {coarse ? (
+              <span>{t.nav.menu}</span>
+            ) : modifier ? (
+              <kbd className="font-mono tracking-normal">
                 {modifier === "Strg" && locale === "en" ? "Ctrl" : modifier} K
               </kbd>
             ) : (

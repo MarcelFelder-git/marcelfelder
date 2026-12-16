@@ -35,6 +35,7 @@ const de = {
     scroll: "SCROLL",
     switchTo: "English version",
     switchShort: "EN",
+    menu: "Menü",
   },
   hero: {
     // Der Eyebrow ist der Beweis: das, was ein Recruiter zuerst sucht,
@@ -51,6 +52,7 @@ const de = {
     heading: "Gebaut, deployt, nachlesbar.",
     highlight: "nachlesbar",
     sub: "Scrollen fährt durch den Korridor. Jedes Gerät an der Wand ist ein Projekt.",
+    subCompact: "Ein Projekt pro Karte, wischen für mehr Ansichten.",
     subReduced: "Jede Karte verlinkt Live-Deployment und Quellcode.",
     station: "Station",
     arrived: "angekommen",
@@ -61,6 +63,10 @@ const de = {
     ai: "Entstanden im KI-Pair-Programming, Architektur von mir",
     hoverLoop: "Hover für Loop",
     videoAlt: "Videovorschau: ",
+    open: "Live ansehen",
+    more: "Mehr dazu",
+    shot: (n: number, total: number) => `Bild ${n} von ${total}`,
+    gallery: "Bildergalerie, waagerecht zu wischen",
   },
   manifest: {
     threshold: "Fundament",
@@ -144,6 +150,7 @@ const en: UI = {
     scroll: "SCROLL",
     switchTo: "Deutsche Fassung",
     switchShort: "DE",
+    menu: "Menu",
   },
   hero: {
     eyebrow: "Eight projects · fullstack, 3D and learning games for school",
@@ -158,6 +165,7 @@ const en: UI = {
     heading: "Built, deployed, readable.",
     highlight: "readable",
     sub: "Scrolling takes you down the corridor. Every device on the wall is a project.",
+    subCompact: "One project per card, swipe for more shots.",
     subReduced: "Every card links to the live deployment and the source.",
     station: "Station",
     arrived: "arrived",
@@ -168,6 +176,10 @@ const en: UI = {
     ai: "Built pair-programming with AI, architecture is mine",
     hoverLoop: "Hover for loop",
     videoAlt: "Video preview: ",
+    open: "Open live",
+    more: "More about it",
+    shot: (n: number, total: number) => `Shot ${n} of ${total}`,
+    gallery: "Image gallery, swipe sideways",
   },
   manifest: {
     threshold: "Foundation",

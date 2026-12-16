@@ -10,6 +10,8 @@ import { Reveal } from "@/components/motion/primitives";
 import { GlitchText } from "@/components/motion/GlitchText";
 import { LivePreview } from "@/components/projects/LivePreview";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useCompactLayout } from "@/hooks/useCompactLayout";
+import { CompactShowcase } from "@/components/sections/CompactShowcase";
 import { sceneState } from "@/lib/scene/state";
 import { activeStation, stationNearness } from "@/lib/scene/tunnel";
 import { TUNNEL_VH_LEAD, TUNNEL_VH_PER_PROJECT } from "@/lib/scene/pacing";
@@ -19,21 +21,26 @@ import { cn } from "@/lib/utils";
 /**
  * Projekte — der Teil, den ein Recruiter zuerst liest.
  *
- * Zwei Darstellungen desselben Inhalts:
+ * Drei Darstellungen desselben Inhalts:
  *
  *   1. Die Fahrt durch den 3D-Korridor. Die Tafeln haengen im Canvas, der
  *      Text laeuft als DOM darueber und wechselt an jeder Station.
  *   2. Eine flache Kartenliste als Rueckfallebene fuer `prefers-reduced-
  *      motion` — gleicher Inhalt, gleiche Links, ohne Fahrt.
+ *   3. Auf schmalen Schirmen eine eigene Galerie, ein Projekt pro
+ *      Abschnitt. Nicht die geschrumpfte Fahrt: die legt ihre Textkarte
+ *      ueber den Screenshot und verdeckt genau das, was man sehen will.
  *
- * Darunter steht in beiden Faellen ein kompaktes Register mit allen
- * Projekten als echte Links. Das ist nicht nur Zierde: waehrend der Fahrt
- * ist immer nur eine Station im Text sichtbar, und ohne dieses Register
- * koennte man per Tastatur nicht an alle Projekte kommen.
+ * Das Register darunter gehoert zur Fahrt. Auf dem Telefon steht jedes
+ * Projekt schon ausgeschrieben da, und dieselben acht Zeilen gleich
+ * darunter noch einmal sind kein Register mehr, sondern eine Dublette.
+ * Waehrend der Fahrt dagegen ist immer nur eine Station sichtbar, und
+ * ohne das Register kaeme man per Tastatur nicht an alle Projekte.
  */
 export function Showcase() {
   const { PROJECTS, t } = useContent();
   const reduced = usePrefersReducedMotion();
+  const compact = useCompactLayout();
   const [preview, setPreview] = useState<Project | null>(null);
 
   return (
@@ -79,19 +86,23 @@ export function Showcase() {
           {t.showcase.heading.split(t.showcase.highlight)[1]}
         </h2>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-mute">
-          {reduced
-            ? t.showcase.subReduced
-            : t.showcase.sub}
+          {compact
+            ? t.showcase.subCompact
+            : reduced
+              ? t.showcase.subReduced
+              : t.showcase.sub}
         </p>
       </header>
 
-      {reduced ? (
+      {compact ? (
+        <CompactShowcase />
+      ) : reduced ? (
         <FlatList onPreview={setPreview} />
       ) : (
         <TunnelRide onPreview={setPreview} />
       )}
 
-      <ProjectIndex />
+      {!compact && <ProjectIndex />}
 
       {preview?.links.live && (
         <LivePreview
