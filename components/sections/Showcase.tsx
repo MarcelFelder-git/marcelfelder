@@ -59,7 +59,7 @@ export function Showcase() {
           einer Zwischenzeile statt das eines Auftakts. Das eigentliche
           Ereignis danach ist der Korridor, und der braucht keine
           Ansage. */}
-      <header className="relative px-6 py-[6vh] sm:px-10 lg:px-16 wide:py-[9vh]">
+      <header className="relative px-6 pb-5 pt-[5vh] sm:px-10 lg:px-16 wide:pb-0 wide:py-[9vh]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent,rgba(var(--ground-rgb),0.95)_30%,rgba(var(--ground-rgb),0.95))]"
@@ -84,7 +84,7 @@ export function Showcase() {
             nach dem Hero - und die darf man sehen. */}
         <h2
           id="projects-heading"
-          className="mt-6 max-w-2xl text-balance text-[clamp(1.9rem,3.4vw,2.9rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink"
+          className="mt-5 max-w-2xl text-balance text-[clamp(1.7rem,3.4vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink wide:mt-6"
         >
           {t.showcase.heading.split(t.showcase.highlight)[0]}
           <span className="text-accent">{t.showcase.highlight}</span>

@@ -27,13 +27,19 @@ export const CONTACT_EMAIL = "marcel.felder.bln@gmail.com";
  * Recruiter im Gutachten hat genau das gesucht und in der Headline nicht
  * gefunden: "Was kann die Person, und kann ich sie ueberhaupt
  * einstellen?" Beides steht jetzt in einer Zeile, bevor der Text anfaengt.
+ *
+ * Jeder Eintrag traegt seine Beschriftung mit. Auf dem Desktop bleibt
+ * sie ungenutzt - dort laeuft eine Zeile aus Werten, durch Punkte
+ * getrennt. Auf dem Telefon werden daraus die Zeilen eines Datenblatts,
+ * und ein Wert ohne Feldnamen waere dort nur noch eine Behauptung. Eine
+ * Liste fuer beides, damit die Angaben nicht auseinanderlaufen koennen.
  */
 export const HERO_FACTS = [
-  "Frontend-Entwickler",
-  "React · Next.js · TypeScript",
-  "Vollzeit",
-  "Köln oder remote",
-  "ab sofort",
+  { label: "Rolle", value: "Frontend-Entwickler" },
+  { label: "Stack", value: "React · Next.js · TypeScript" },
+  { label: "Modell", value: "Vollzeit" },
+  { label: "Ort", value: "Köln oder remote" },
+  { label: "Start", value: "ab sofort" },
 ] as const;
 
 /** Wird unter der Mailadresse gezeigt. Leere Felder fallen weg. */
@@ -44,11 +50,11 @@ export const CONTACT_FACTS = {
 } as const;
 
 export const HERO_FACTS_EN = [
-  "Frontend developer",
-  "React · Next.js · TypeScript",
-  "Full-time",
-  "Cologne or remote",
-  "available now",
+  { label: "Role", value: "Frontend developer" },
+  { label: "Stack", value: "React · Next.js · TypeScript" },
+  { label: "Terms", value: "Full-time" },
+  { label: "Based in", value: "Cologne or remote" },
+  { label: "Start", value: "available now" },
 ] as const;
 
 export const CONTACT_FACTS_EN = {

@@ -50,7 +50,12 @@ export function contentFor(locale: Locale) {
     RESUME_LINES: en ? RESUME_LINES_EN : RESUME_LINES,
     STACK_MARQUEE,
     STACK_MARQUEE_B: en ? STACK_MARQUEE_B_EN : STACK_MARQUEE_B,
-    HERO_FACTS: en ? HERO_FACTS_EN : HERO_FACTS,
+    // Weit getypt, sonst ist es eine Union aus zwei festen Tupeln und
+    // jede Schleife darueber muss beide Faelle einzeln behandeln.
+    HERO_FACTS: (en ? HERO_FACTS_EN : HERO_FACTS) as readonly {
+      label: string;
+      value: string;
+    }[],
     // Weit getypt, sonst haelt TypeScript die Literale fuer immer wahr
     // und markiert die Pruefung in Closing.tsx als unerreichbar.
     CONTACT_FACTS: (en ? CONTACT_FACTS_EN : CONTACT_FACTS) as {

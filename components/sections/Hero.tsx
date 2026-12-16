@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Mail } from "lucide-react";
 import { useContent } from "@/lib/content";
 import { SplitHeading } from "@/components/motion/primitives";
+import { SignalStrip } from "@/components/mobile/SignalStrip";
 import { EASE_OUT } from "@/lib/motion";
 
 /**
@@ -17,9 +18,31 @@ import { EASE_OUT } from "@/lib/motion";
  * Die drei Felder stehen weiter im Eyebrow darueber und im Text darunter.
  * Diese Zeile sagt jetzt nur noch, was ein Recruiter in drei Sekunden
  * wissen will. Inhalt in content/site.ts.
+ *
+ * ## Zwei Fassungen in einer Spalte
+ *
+ * Auf dem Telefon steht hier etwas anderes: der Name randlos und in
+ * Versalien, darunter eine Signalleiste, die auf Beruehrung und
+ * Scrollgeschwindigkeit reagiert, darunter ein Datenblatt statt einer
+ * Zeile. Der Grund steht in SignalStrip - auf 390 px bleibt von der
+ * 3D-Szene nichts uebrig, was den Stil tragen koennte.
+ *
+ * Umgeschaltet wird mit CSS, nicht mit JavaScript, und beide Fassungen
+ * teilen sich dieselbe Ueberschrift. Beides ist Absicht:
+ *
+ *   - Der Hero ist das groesste Element der Seite und bestimmt den
+ *     LCP-Wert. Haenge ich den Wechsel an einen Effekt, zeichnet der
+ *     Browser erst die eine Fassung und tauscht sie nach der Hydration
+ *     gegen die andere. Das verschiebt den LCP-Stempel nach hinten und
+ *     erzeugt genau den Layoutsprung, den Core Web Vitals messen.
+ *   - Eine zweite `h1` mit demselben Namen waere eine Dublette im
+ *     Dokument. Die Ueberschrift steht deshalb einmal da und wechselt
+ *     nur ihre Groesse; was sich wirklich unterscheidet - Eyebrow gegen
+ *     Kopfzeile, Faktenzeile gegen Datenblatt - steht doppelt, aber das
+ *     ist Fliesstext und keine Struktur.
  */
 export function Hero() {
-  const { PROFILE, HERO_FACTS, CONTACT_EMAIL, t } = useContent();
+  const { PROFILE, PROJECTS, HERO_FACTS, CONTACT_EMAIL, t } = useContent();
 
   // Der Hero faehrt beim Scrollen langsamer weg als die Seite und blendet
   // aus - dadurch uebernimmt die 3D-Szene die Buehne, statt dass Text und
@@ -37,7 +60,7 @@ export function Hero() {
    * bei jeder Aenderung der Seitenlaenge mit.
    *
    * Jetzt laeuft der Fortschritt von "Hero steht oben" bis "Hero ist
-   * oben raus". Der Hero ist damit weg, bevor das Manifest da ist —
+   * oben raus". Der Hero ist damit weg, bevor das Manifest da ist -
    * genau das ist der saubere Schnitt.
    */
   const { scrollYProgress } = useScroll({
@@ -52,11 +75,7 @@ export function Hero() {
       ref={ref}
       id="start"
       data-hero
-      // Mobil-zuerst: die Grundwerte gelten auf dem Telefon, `wide:`
-      // stellt ab 901 px auf die Desktop-Fassung zurueck. Ein voller
-      // Bildschirm Hoehe ist dort eine Buehne; auf einem Telefon ist er
-      // eine Seite, auf der nichts steht, bis man wischt.
-      className="relative flex min-h-[86svh] flex-col justify-center px-6 py-16 sm:px-10 lg:px-16 wide:min-h-[100svh] wide:py-24"
+      className="relative flex min-h-[100svh] flex-col justify-center px-6 py-14 sm:px-10 lg:px-16 wide:py-24"
     >
       <motion.div style={{ y, opacity }} className="relative max-w-4xl">
         {/* Scrim: die Szene liegt direkt hinter der Type, ohne Abdunklung
@@ -69,11 +88,30 @@ export function Hero() {
           className="pointer-events-none absolute -inset-x-24 -inset-y-28 -z-10 bg-[linear-gradient(102deg,rgba(var(--ground-rgb),0.97)_0%,rgba(var(--ground-rgb),0.94)_42%,rgba(var(--ground-rgb),0.55)_72%,transparent_100%)]"
         />
 
+        {/* --- Kopfzeile, nur schmal --------------------------------- */}
+        {/* Statt des Eyebrows: Kuerzel, Jahr, Ort als Zeile mit
+            Haarlinie, wie der Kopf eines Zeichnungsblatts. Der Eyebrow
+            selbst waere hier zwei Zeilen lang und wuerde dem Namen die
+            Luft nehmen, die er randlos braucht. */}
+        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] wide:hidden">
+          <span
+            className="size-1.5 shrink-0 rounded-full bg-accent"
+            style={{ animation: "blink 2.4s ease-in-out infinite" }}
+          />
+          <span className="shrink-0 text-accent">
+            {t.meta.ogCity} · {new Date().getFullYear()}
+          </span>
+          <span aria-hidden className="h-px flex-1 bg-rule" />
+          <span className="shrink-0 text-faint">
+            {String(PROJECTS.length).padStart(2, "0")} {t.showcase.label}
+          </span>
+        </div>
+
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: EASE_OUT }}
-          className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-accent"
+          className="hidden items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-accent wide:flex"
         >
           <span
             className="size-1.5 rounded-full bg-accent"
@@ -85,6 +123,13 @@ export function Hero() {
           {t.hero.eyebrow}
         </motion.div>
 
+        {/* --- Der Name --------------------------------------------- */}
+        {/* Schmal: Versalien, 17,5 vw, beide Woerter bis fast an die
+            Raender. Die Designregel der Seite haelt flaechige Farbe und
+            randlose Type auf dem Desktop zurueck; auf einem Geraet, das
+            man dreissig Zentimeter vor dem Gesicht haelt, ist genau das
+            die richtige Antwort auf das Format. Ab 901 px gilt wieder
+            die gemischte Schreibung in der alten Staffelung. */}
         <SplitHeading
           as="h1"
           text={PROFILE.claim}
@@ -93,20 +138,48 @@ export function Hero() {
           immediate
           delay={0.05}
           highlight={[...t.hero.highlight]}
-          className="chromatic mt-7 text-balance text-[clamp(3rem,min(10.5vw,13vh),9.5rem)] font-semibold leading-[0.95] tracking-[-0.03em]"
+          className="chromatic mt-5 text-balance text-[min(21.5vw,116px)] font-semibold uppercase leading-[0.84] tracking-[-0.05em] wide:mt-7 wide:text-[clamp(3rem,min(10.5vw,13vh),9.5rem)] wide:normal-case wide:leading-[0.95] wide:tracking-[-0.03em]"
         />
+
+        {/* --- Signalleiste, nur schmal ------------------------------ */}
+        <div className="-mx-6 mt-5 border-y border-rule-soft bg-surface/40 sm:-mx-10 wide:hidden">
+          <SignalStrip className="block h-[78px] w-full touch-none" />
+          <p className="meta -mt-2 px-6 pb-2.5 sm:px-10">{t.hero.strip}</p>
+        </div>
+
+        {/* --- Datenblatt, nur schmal -------------------------------- */}
+        {/* Dieselben Angaben wie in der Zeile darunter, nur mit
+            Feldnamen und Punktlinie. Eine Zeile aus fuenf durch Punkte
+            getrennten Werten ist auf 390 px drei Zeilen Fliesstext, in
+            denen nichts mehr eine Ueberschrift hat. */}
+        <dl className="mt-5 flex flex-col gap-1.5 font-mono text-[12px] wide:hidden">
+          {HERO_FACTS.map((fact) => (
+            <div key={fact.label} className="flex items-baseline gap-2">
+              <dt className="shrink-0 uppercase tracking-[0.16em] text-faint">
+                {fact.label}
+              </dt>
+              <span
+                aria-hidden
+                className="min-w-4 flex-1 translate-y-[-3px] border-b border-dotted border-rule"
+              />
+              <dd className="shrink-0 text-right text-ink">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 font-mono text-[12.5px] wide:mt-8 wide:text-[13px]"
+          className="mt-8 hidden flex-wrap items-baseline gap-x-3 gap-y-1.5 font-mono text-[13px] wide:flex"
         >
           <span className="text-faint">$</span>
           {HERO_FACTS.map((fact, i) => (
-            <span key={fact} className="flex items-baseline gap-x-3">
+            <span key={fact.label} className="flex items-baseline gap-x-3">
               {i > 0 && <span className="text-faint">·</span>}
-              <span className={i === 0 ? "text-ink" : "text-mute"}>{fact}</span>
+              <span className={i === 0 ? "text-ink" : "text-mute"}>
+                {fact.value}
+              </span>
             </span>
           ))}
         </motion.div>
@@ -124,7 +197,7 @@ export function Hero() {
           initial={{ y: 10 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
-          className="mt-6 max-w-xl text-pretty text-[15px] leading-relaxed text-mute wide:mt-8 wide:text-lg"
+          className="mt-5 max-w-xl text-pretty text-[14.5px] leading-relaxed text-mute wide:mt-8 wide:text-lg"
         >
           {PROFILE.summary}
         </motion.p>
@@ -135,11 +208,15 @@ export function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.35, ease: EASE_OUT }}
-          className="mt-7 flex flex-wrap items-center gap-3 wide:mt-9"
+          className="mt-7 flex flex-wrap items-center gap-2.5 wide:mt-9 wide:gap-3"
         >
+          {/* Schmal nimmt der Knopf die ganze Breite und traegt
+              flaechiges Cyan - auf einem Telefon ist das kein Bruch mit
+              der Zurueckhaltung der Seite, sondern das einzige Ziel, das
+              man mit dem Daumen trifft, ohne hinzusehen. */}
           <a
             href="#projects"
-            className="group flex min-h-11 items-center gap-2 bg-accent px-5 py-3 text-sm font-medium text-paper transition-transform hover:-translate-y-px"
+            className="group flex min-h-13 flex-1 items-center justify-center gap-2 bg-accent px-5 py-3 text-[15px] font-medium text-paper transition-transform hover:-translate-y-px wide:min-h-11 wide:flex-none wide:text-sm"
           >
             {t.hero.cta}
             <ArrowDown
@@ -156,10 +233,11 @@ export function Hero() {
               Projekten vorbei, um eine Adresse zu finden. */}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="flex min-h-11 items-center gap-2 border border-rule bg-paper/60 px-5 py-3 text-sm text-ink wide:hidden"
+            aria-label={t.hero.mail}
+            className="flex min-h-13 items-center justify-center gap-2 border border-rule bg-paper/60 px-5 text-[15px] text-ink wide:hidden"
           >
             <Mail className="size-4" strokeWidth={1.75} />
-            {t.hero.mail}
+            <span className="sr-only">{t.hero.mail}</span>
           </a>
         </motion.div>
       </motion.div>
@@ -167,8 +245,8 @@ export function Hero() {
       {/* --- Fusszeile des Heros ------------------------------------ */}
       {/* Nur auf breiten Schirmen.
           Sie klebt am unteren Rand des Heros, und der ist auf einem
-          Telefon kuerzer geworden: die Zeile lag damit quer ueber dem
-          Knopf "Mail schreiben". Ihr Inhalt ist ohnehin eine Randnotiz
+          Telefon mit Datenblatt und Signalleiste voll: die Zeile lag
+          quer ueber dem Knopf. Ihr Inhalt ist ohnehin eine Randnotiz
           zur Szene, der Pfeil am Hauptknopf sagt dasselbe. */}
       <motion.div
         initial={{ opacity: 0 }}

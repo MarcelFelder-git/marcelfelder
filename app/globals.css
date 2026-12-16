@@ -463,6 +463,56 @@
     border-bottom: 1px solid;
     border-right: 1px solid;
   }
+
+  /* --- Duoton auf Medien, nur schmal -------------------------------- */
+  /* Die Hausregel oben sagt: Duoton nur an Kanten, nie flaechig. Auf
+     einem Telefon gilt sie nicht mehr, und zwar aus einem sachlichen
+     Grund: dort ist das Bild die Flaeche, nicht ein Element darin.
+     Benutzt wird es nur auf den Nachbarkacheln im Projekt-Deck - die
+     Kachel, die man ansieht, bleibt in echten Farben, weil der
+     Screenshot der Beleg ist und kein Dekor.
+
+     Zwei Ebenen statt eines Filters: Schatten werden auf Violett
+     angehoben (`lighten` mit einem dunklen Ton), Lichter auf Cyan
+     gedeckelt (`darken` mit einem hellen). Dazwischen liegt eine echte
+     Zweitonrampe. Ein `hue-rotate` koennte das nicht, weil es die
+     Helligkeiten unberuehrt laesst.
+
+     `isolation: isolate` haelt die Mischung in der Kachel. Ohne das
+     mischen die Ebenen mit dem Seitengrund und die Nachbarkachel faerbt
+     den Abschnitt mit ein. */
+  .duotone {
+    position: relative;
+    isolation: isolate;
+  }
+  .duotone > img {
+    filter: grayscale(1) contrast(1.08);
+    transition: filter 400ms ease;
+  }
+  .duotone::before,
+  .duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 400ms ease;
+    opacity: var(--duo, 1);
+  }
+  .duotone::before {
+    background: #2b1348;
+    mix-blend-mode: lighten;
+  }
+  .duotone::after {
+    background: #93dcff;
+    mix-blend-mode: darken;
+  }
+  /* Die aktive Kachel: Filter und Ebenen aus, echte Farben. */
+  .duotone[data-duo="off"] > img {
+    filter: none;
+  }
+  .duotone[data-duo="off"] {
+    --duo: 0;
+  }
 }
 
 /* ------------------------------------------------------------------ */

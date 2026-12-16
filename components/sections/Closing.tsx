@@ -45,9 +45,26 @@ export function Outro() {
       />
 
       <Reveal delay={0.1}>
+        {/* Schmal: die Adresse als Flaeche, randlos ueber die ganze
+            Breite, schwarz auf dem hellen Grund dieses Abschnitts.
+            Als unterstrichene Zeile war sie auf dem Telefon ein Link
+            unter vielen; sie ist aber das Ziel der ganzen Seite. Die
+            Paarung ist Tinte auf Papier des hellen Satzes, also 8,8:1 -
+            flaechiges Cyan waere hier bei 4,47 und damit unter der
+            AA-Schwelle fuer Fliesstextgroesse. */}
         <a
           href={`mailto:${CONTACT_EMAIL}`}
-          className="group mt-8 inline-flex items-center gap-3 border-b border-rule pb-3 transition-colors hover:border-accent wide:mt-10 wide:gap-4"
+          className="-mx-6 mt-7 flex items-center justify-between gap-3 bg-ink px-6 py-5 text-paper sm:-mx-10 wide:hidden"
+        >
+          <span className="font-mono text-[clamp(1.05rem,4.6vw,1.5rem)]">
+            {CONTACT_EMAIL}
+          </span>
+          <ArrowUpRight className="size-6 shrink-0" strokeWidth={1.75} />
+        </a>
+
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="group mt-10 hidden items-center gap-4 border-b border-rule pb-3 transition-colors hover:border-accent wide:inline-flex"
         >
           <span className="font-mono text-[clamp(1.05rem,5vw,1.75rem)] text-ink transition-colors group-hover:text-accent">
             {CONTACT_EMAIL}

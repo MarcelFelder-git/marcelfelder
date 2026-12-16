@@ -96,14 +96,21 @@ measured contrast, adaptive quality tiers, nothing invented in the content.
 - **A different page below 900 px, not a squeezed one.** The corridor puts
   its text card over the screenshot; on a phone that covers the one thing
   you came to see, and it still loads all 32 screenshots as textures. So a
-  phone gets its own composition, built for scanning rather than for the
-  ride: eight project cards, name and year first, then the shot full width
-  with the other views to swipe; the manifesto as one sentence; the three
-  disciplines as drawers, where opening one is what switches the 3D model
-  behind it; a jump bar along the bottom edge, because the side index only
-  appears from 1024 px up. Same content, same links, 45 % less scrolling:
-  13749 px of page became 7620 px on a 390 x 844 screen, and the first load
-  went from 2585 kB to about 715 kB.
+  phone gets its own composition, with its own typographic rules: the name
+  set edge to edge in caps, a datasheet of role, stack and terms on dotted
+  leaders, and a 2D oscilloscope under it that runs on the audio spectrum
+  when the engine is on, on scroll velocity when it is not, and takes a
+  pulse wherever you touch it. The projects are a deck of boards, one per
+  screen, swiped horizontally with snap; the neighbours sit in duotone and
+  only the current one is in full colour, and the long text opens in a
+  native `<dialog>` sheet. Flat colour and edge-to-edge type are allowed
+  here and nowhere else, which is the point: the desktop house rules stay
+  on the desktop. The three disciplines are drawers, where opening one is
+  what switches the 3D model behind it, and a jump bar sits along the
+  bottom edge, because the side index only appears from 1024 px up. Same
+  content, same links, 73 % less scrolling: 13749 px of page became
+  3720 px on a 390 x 844 screen, and the first load went from 2585 kB to
+  about 663 kB.
 - **Adaptive quality.** Two tiers. A known-weak GPU starts low; otherwise a
   frame-rate monitor drops the tier if it stays under 45 fps. Low means
   DPR 1, no multisampling, no chromatic aberration.

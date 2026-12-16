@@ -6,6 +6,7 @@ import { Marquee } from "@/components/motion/primitives";
 import { LiveFps } from "@/components/sections/ChapterSection";
 import { ControlBar } from "@/components/audio/ControlBar";
 import { useContent } from "@/lib/content";
+import { cn } from "@/lib/utils";
 import type { Chapter } from "@/types";
 
 /**
@@ -72,7 +73,7 @@ export function CompactProfile() {
           Bildschirm fuer zwoelf Woerter. Als Absatz gelesen sagen sie
           dasselbe in einem Drittel der Flaeche, und der Akzent markiert
           weiter, worauf es hinauslaeuft. */}
-      <p className="mt-6 text-balance text-[clamp(1.45rem,6.2vw,2.1rem)] font-medium leading-[1.2] tracking-[-0.02em]">
+      <p className="mt-6 text-balance text-[clamp(1.6rem,7.2vw,2.4rem)] font-medium leading-[1.14] tracking-[-0.03em]">
         {MANIFEST.map((line, i) => (
           <span
             key={line.text}
@@ -160,24 +161,35 @@ function DisciplineRow({
       onToggle={(e) => setOpen(e.currentTarget.open)}
       className="group scroll-mt-20 border-b border-rule last:border-b-0"
     >
-      <summary className="flex cursor-pointer list-none items-start gap-3 p-4 [&::-webkit-details-marker]:hidden">
-        <span className="shrink-0 pt-0.5 font-mono text-[11px] tracking-[0.18em] text-accent">
+      <summary className="flex cursor-pointer list-none items-stretch gap-3.5 p-3.5 [&::-webkit-details-marker]:hidden">
+        {/* Die Nummer als Feld, und wenn die Leiste offen ist, als
+            flaechiges Cyan. Damit sieht man von oben, welche der drei
+            gerade aufgeschlagen ist - und welches Modell deshalb hinter
+            der Seite laeuft. */}
+        <span
+          className={cn(
+            "flex size-11 shrink-0 items-center justify-center border font-mono text-[13px] font-medium transition-colors",
+            open
+              ? "border-accent bg-accent text-paper"
+              : "border-rule text-accent",
+          )}
+        >
           {chapter.index}
         </span>
-        <span className="min-w-0 flex-1">
+        <span className="min-w-0 flex-1 self-center">
           <span className="meta block">{chapter.caption}</span>
-          <span className="mt-1.5 block text-[15.5px] font-medium leading-snug text-ink">
+          <span className="mt-1 block text-[15.5px] font-medium leading-snug text-ink">
             {chapter.headline}
           </span>
         </span>
         <ChevronDown
           aria-hidden
-          className="mt-0.5 size-4 shrink-0 text-faint transition-transform group-open:rotate-180"
+          className="size-4 shrink-0 self-center text-faint transition-transform group-open:rotate-180"
           strokeWidth={1.75}
         />
       </summary>
 
-      <div className="px-4 pb-5">
+      <div className="px-3.5 pb-5">
         <p className="max-w-prose text-[14.5px] leading-relaxed text-mute">
           {chapter.body}
         </p>

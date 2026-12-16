@@ -90,6 +90,34 @@ for (const [label, { hex, min }] of Object.entries(LIGHT_TEXT)) {
   );
 }
 
+/* Die Flaechen des schmalen Layouts: dort steht Text nicht auf einem
+   Grundton der Szene, sondern auf einer gesetzten Flaeche. Dieselben
+   Paare wie oben, nur vertauscht - das Verhaeltnis ist dasselbe, aber
+   es faellt sonst niemandem auf, wenn eine der Flaechen umgefaerbt
+   wird. */
+const FLAECHEN = {
+  "Cyan-Flaeche, Text Papier (Knoepfe, offene Leiste)": {
+    fg: "#08090e",
+    bg: "#38bdf8",
+    min: 4.5,
+  },
+  "Tinten-Flaeche, Text Papier (Adresse im hellen Abschnitt)": {
+    fg: "#aab1bd",
+    bg: "#080a0e",
+    min: 4.5,
+  },
+};
+
+console.log("\nFlaechen im schmalen Layout");
+for (const [label, { fg, bg, min }] of Object.entries(FLAECHEN)) {
+  const ratio = contrast(parse(fg), parse(bg));
+  const ok = ratio >= min;
+  if (!ok) failed++;
+  console.log(
+    `   ${label}  ${ratio.toFixed(2)}  (min ${min})${ok ? "" : "  ZU WENIG"}`,
+  );
+}
+
 if (failed > 0) {
   console.error(`\n${failed} Paarung(en) unter der Schwelle.`);
   process.exit(1);

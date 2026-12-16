@@ -49,6 +49,10 @@ const de = {
     // Zweiter Knopf, nur auf schmalen Schirmen: dort ist der Kontakt
     // sonst acht Projekte und drei Disziplinen weit weg.
     mail: "Mail schreiben",
+    // Unter der Signalleiste im Hero, ebenfalls nur schmal. Eine Flaeche,
+    // die reagiert, aber nicht sagt, dass sie reagiert, wird nicht
+    // beruehrt.
+    strip: "Berühren schickt einen Impuls",
     footLeft: "Scrollen bewegt die Kamera",
     footRight: ["Signale laufen", "durch den Graphen"],
     highlight: ["Felder"],
@@ -59,7 +63,7 @@ const de = {
     heading: "Gebaut, deployt, nachlesbar.",
     highlight: "nachlesbar",
     sub: "Scrollen fährt durch den Korridor. Jedes Gerät an der Wand ist ein Projekt.",
-    subCompact: "Ein Projekt pro Karte, wischen für mehr Ansichten.",
+    subCompact: "Eine Tafel pro Projekt, wischen für das nächste.",
     subReduced: "Jede Karte verlinkt Live-Deployment und Quellcode.",
     station: "Station",
     arrived: "angekommen",
@@ -74,6 +78,10 @@ const de = {
     more: "Mehr dazu",
     shot: (n: number, total: number) => `Bild ${n} von ${total}`,
     gallery: "Bildergalerie, waagerecht zu wischen",
+    // Nur in der kompakten Fassung: dort liegen die Projekte als Tafeln
+    // nebeneinander statt untereinander.
+    deck: "Projekttafeln, waagerecht zu wischen",
+    close: "Schließen",
   },
   manifest: {
     threshold: "Fundament",
@@ -169,6 +177,7 @@ const en: UI = {
     eyebrow: "Eight projects · fullstack, 3D and learning games for school",
     cta: "See the projects",
     mail: "Write an email",
+    strip: "Touch sends a pulse through it",
     footLeft: "Scrolling moves the camera",
     footRight: ["Signals travel", "through the graph"],
     highlight: ["Felder"],
@@ -179,7 +188,7 @@ const en: UI = {
     heading: "Built, deployed, readable.",
     highlight: "readable",
     sub: "Scrolling takes you down the corridor. Every device on the wall is a project.",
-    subCompact: "One project per card, swipe for more shots.",
+    subCompact: "One board per project, swipe for the next one.",
     subReduced: "Every card links to the live deployment and the source.",
     station: "Station",
     arrived: "arrived",
@@ -194,6 +203,8 @@ const en: UI = {
     more: "More about it",
     shot: (n: number, total: number) => `Shot ${n} of ${total}`,
     gallery: "Image gallery, swipe sideways",
+    deck: "Project boards, swipe sideways",
+    close: "Close",
   },
   manifest: {
     threshold: "Foundation",
