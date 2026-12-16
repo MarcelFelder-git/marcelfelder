@@ -309,10 +309,10 @@ export const PROJECTS: Project[] = [
     index: "08",
     title: "AUFMISCHEN",
     tagline:
-      "Portfolio-Engine für eine Musikproduzentin, Inhalte pflegt sie selbst.",
+      "Portfolio-Engine für eine Musikproduzentin, Inhalte lassen sich ohne Programmierkenntnisse pflegen.",
     body: "Portfolio-Website für eine Musikproduzentin aus dem Bekanntenkreis. Headless-Architektur: Musik, Audioreferenzen, Tourdaten und Biografie liegen in einem CMS, das Frontend liefert sie schnell aus.",
     detail:
-      "Sanity als Headless CMS trennt Redaktion und Darstellung: sie ändert Tourdaten, ohne dass ein Deploy nötig ist.",
+      "Sanity als Headless CMS trennt Redaktion und Darstellung: Tourdaten lassen sich ändern, ohne dass ein Deploy nötig ist.",
     stack: [
       "Next.js",
       "Sanity CMS",
