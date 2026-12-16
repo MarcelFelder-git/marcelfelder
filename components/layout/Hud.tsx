@@ -190,12 +190,21 @@ export function Hud() {
               Auf einem Telefon gibt es diese Taste nicht. Eine
               Tastenkappe "Strg K" ueber einem Touchscreen ist ein
               Versprechen, das das Geraet nicht halten kann; der Knopf
-              heisst dort, was er tut. */}
+              heisst dort, was er tut.
+
+              Auf schmalen Schirmen faellt er ganz weg. Dort navigiert
+              die Leiste am unteren Rand, und ein zweiter Weg in
+              dieselben vier Abschnitte - verpackt in ein Eingabefeld
+              fuer Befehle, das ohne Tastatur umstaendlich ist - waere
+              ein Knopf zu viel in einer Kopfzeile, die ohnehin nur
+              zwoelf Zeichen breit sein darf. Die Palette selbst bleibt:
+              wer eine Tastatur ansteckt, erreicht sie weiter mit dem
+              Kuerzel. */}
           <button
             type="button"
             onClick={togglePalette}
             aria-label={t.nav.paletteOpen}
-            className="pointer-events-auto min-h-9 border border-rule bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-mute transition-colors hover:border-ink hover:text-ink"
+            className="pointer-events-auto hidden min-h-9 border border-rule bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-mute transition-colors hover:border-ink hover:text-ink wide:block"
           >
             {coarse ? (
               <span>{t.nav.menu}</span>
@@ -269,7 +278,104 @@ export function Hud() {
           );
         })}
       </nav>
+
+      <MobileRail active={activeSection} />
     </>
+  );
+}
+
+/**
+ * Dasselbe Register, unten, fuer schmale Schirme.
+ *
+ * Das Register am rechten Rand erscheint erst ab 1024 px. Darunter hatte
+ * die Seite gar keine Navigation: elf Bildschirme Inhalt, und der
+ * einzige Weg zurueck war Wischen. Auf einem Telefon gehoert so etwas an
+ * den unteren Rand, weil dort der Daumen liegt.
+ *
+ * Gezeigt wird sie nicht immer:
+ *
+ *   - Im Hero nicht. Dort ist man gerade angekommen, es gibt noch nichts
+ *     zu navigieren, und die Leiste wuerde den ersten Eindruck mit einer
+ *     Bedienleiste zustellen.
+ *   - Im Kontakt nicht. Der Abschnitt IST das Ziel der Leiste, er traegt
+ *     seinen eigenen Weg nach oben, und er ist der einzige helle Teil
+ *     der Seite: eine dunkle Leiste davor waere ein Fremdkoerper.
+ *
+ * Gemessen mit einem IntersectionObserver statt mit einem
+ * Scroll-Listener - der Browser beantwortet genau diese Frage von sich
+ * aus, und zwar ohne pro Frame Rechtecke zu messen.
+ */
+function MobileRail({ active }: { active: string }) {
+  const t = useT();
+  const [pastHero, setPastHero] = useState(false);
+  const [atContact, setAtContact] = useState(false);
+
+  useEffect(() => {
+    const hero = document.getElementById("start");
+    const contact = document.getElementById("kontakt");
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === hero) {
+            // Nicht `isIntersecting`: der Hero ist fast einen ganzen
+            // Bildschirm hoch, und die Leiste soll kommen, sobald man
+            // ihn halb verlassen hat, nicht erst ganz.
+            setPastHero(entry.intersectionRatio < 0.5);
+          } else {
+            setAtContact(entry.isIntersecting);
+          }
+        }
+      },
+      { threshold: [0, 0.5, 1] },
+    );
+
+    if (hero) io.observe(hero);
+    if (contact) io.observe(contact);
+    return () => io.disconnect();
+  }, []);
+
+  const show = pastHero && !atContact;
+
+  return (
+    <nav
+      aria-label={t.nav.jump}
+      className={cn(
+        "fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper/92 backdrop-blur-sm transition-[transform,visibility] duration-300 wide:hidden",
+        // `invisible` zusaetzlich zur Verschiebung: eine Leiste, die
+        // unter dem Bildrand steht, aber im Tastaturfokus bleibt, ist
+        // eine Falle - der Fokus springt auf etwas, das niemand sieht.
+        show ? "visible translate-y-0" : "invisible translate-y-full",
+      )}
+      // Auf Geraeten mit Gestenbalken liegt die unterste Zeile sonst
+      // unter dem Balken und ist nicht zu treffen.
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    >
+      <div className="flex">
+        {NAV_SECTIONS.map((section) => {
+          const current = section.id === active;
+          return (
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              aria-current={current ? "true" : undefined}
+              className={cn(
+                "relative flex min-h-12 flex-1 items-center justify-center border-r border-rule-soft font-mono text-[10px] uppercase tracking-[0.14em] last:border-r-0",
+                current ? "text-accent" : "text-mute",
+              )}
+            >
+              {current && (
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-px bg-accent"
+                />
+              )}
+              {t.nav[section.label]}
+            </a>
+          );
+        })}
+      </div>
+    </nav>
   );
 }
 

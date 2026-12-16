@@ -93,13 +93,17 @@ measured contrast, adaptive quality tiers, nothing invented in the content.
 - **Two languages, two addresses.** German on `/`, English on `/en`, each
   with its own metadata and preview image, linked by `hreflang`. No
   browser-language redirect, on purpose.
-- **A different layout below 900 px, not a squeezed one.** The corridor puts
+- **A different page below 900 px, not a squeezed one.** The corridor puts
   its text card over the screenshot; on a phone that covers the one thing
-  you came to see, and it still loads all 32 screenshots as textures. Narrow
-  screens get a gallery instead: one project per section, the shot first and
-  full width, the other views to swipe, each image loaded only when it comes
-  near the viewport. That takes the first load on a phone from 2585 kB to
-  713 kB.
+  you came to see, and it still loads all 32 screenshots as textures. So a
+  phone gets its own composition, built for scanning rather than for the
+  ride: eight project cards, name and year first, then the shot full width
+  with the other views to swipe; the manifesto as one sentence; the three
+  disciplines as drawers, where opening one is what switches the 3D model
+  behind it; a jump bar along the bottom edge, because the side index only
+  appears from 1024 px up. Same content, same links, 45 % less scrolling:
+  13749 px of page became 7620 px on a 390 x 844 screen, and the first load
+  went from 2585 kB to about 715 kB.
 - **Adaptive quality.** Two tiers. A known-weak GPU starts low; otherwise a
   frame-rate monitor drops the tier if it stays under 45 fps. Low means
   DPR 1, no multisampling, no chromatic aberration.

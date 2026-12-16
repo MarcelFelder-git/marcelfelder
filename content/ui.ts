@@ -36,12 +36,19 @@ const de = {
     switchTo: "English version",
     switchShort: "EN",
     menu: "Menü",
+    // Die Leiste am unteren Rand auf schmalen Schirmen. Sie ersetzt das
+    // Seitenregister, das erst ab 1024 px ueberhaupt eingeblendet wird -
+    // ohne sie haette ein Telefon gar keine Navigation.
+    jump: "Schnellnavigation",
   },
   hero: {
     // Der Eyebrow ist der Beweis: das, was ein Recruiter zuerst sucht,
     // klein und sachlich ueber dem Namen.
     eyebrow: "Acht Projekte · Fullstack, 3D und Lernspiele für die Schule",
     cta: "Projekte ansehen",
+    // Zweiter Knopf, nur auf schmalen Schirmen: dort ist der Kontakt
+    // sonst acht Projekte und drei Disziplinen weit weg.
+    mail: "Mail schreiben",
     footLeft: "Scrollen bewegt die Kamera",
     footRight: ["Signale laufen", "durch den Graphen"],
     highlight: ["Felder"],
@@ -72,6 +79,11 @@ const de = {
     threshold: "Fundament",
     track: "Werdegang",
     since: "2008 bis heute",
+    // Nur in der kompakten Fassung: dort stehen die drei Kapitel als
+    // Klappleisten untereinander statt als drei eigene Abschnitte.
+    disciplines: "Drei Disziplinen",
+    detail: "Mehr dazu",
+    scene: "Im Hintergrund",
   },
   closing: {
     threshold: "Kontakt",
@@ -151,10 +163,12 @@ const en: UI = {
     switchTo: "Deutsche Fassung",
     switchShort: "DE",
     menu: "Menu",
+    jump: "Quick navigation",
   },
   hero: {
     eyebrow: "Eight projects · fullstack, 3D and learning games for school",
     cta: "See the projects",
+    mail: "Write an email",
     footLeft: "Scrolling moves the camera",
     footRight: ["Signals travel", "through the graph"],
     highlight: ["Felder"],
@@ -185,6 +199,9 @@ const en: UI = {
     threshold: "Foundation",
     track: "Background",
     since: "2008 to now",
+    disciplines: "Three disciplines",
+    detail: "More about it",
+    scene: "In the background",
   },
   closing: {
     threshold: "Contact",

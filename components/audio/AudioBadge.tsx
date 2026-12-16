@@ -37,7 +37,10 @@ export function AudioBadge() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.28, ease: EASE_OUT }}
-          className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6"
+          // Auf schmalen Schirmen hoeher: dort liegt am unteren Rand die
+          // Navigationsleiste, und die Notbremse darf nicht halb unter ihr
+          // stehen.
+          className="fixed bottom-[4.75rem] right-4 z-40 wide:bottom-6 wide:right-6"
         >
           <button
             onClick={() => void toggle()}

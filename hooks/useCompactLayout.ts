@@ -7,6 +7,10 @@ import { useEffect, useState } from "react";
  * braucht Platz nach links und rechts, weil die Geraete seitlich an der
  * Wand haengen. Auf einem Tablet im Hochformat (834 px) steht davon
  * genauso wenig im Bild wie auf einem Telefon.
+ *
+ * Dieselbe Zahl steht als `--breakpoint-wide: 901px` in app/globals.css
+ * und heisst dort `max-wide:`. Beide muessen zusammen wandern: was der
+ * Hook fuer schmal haelt, muss das CSS auch fuer schmal halten.
  */
 const COMPACT = "(max-width: 900px)";
 

@@ -48,6 +48,17 @@
   --font-mono: var(--font-mono-stack), ui-monospace, monospace;
 
   --animate-blink: blink 2.4s ease-in-out infinite;
+
+  /* Die Grenze zwischen beiden Layouts.
+     Darunter laeuft die kompakte Fassung: kein Korridor, keine
+     ausgeschriebenen Kapitel, dafuer eine Leiste unten.
+     901 statt 900, weil `wide:` als Mindestbreite greift - die Klasse
+     soll ab dem ersten Pixel gelten, an dem die Seite nicht mehr schmal
+     ist. `max-wide:` deckt umgekehrt alles bis 900 ab.
+     ACHTUNG: dieselbe Zahl steht in hooks/useCompactLayout.ts. Wer sie
+     hier aendert, aendert sie dort mit, sonst entscheiden CSS und
+     JavaScript verschieden und die Seite zeigt beide Layouts halb. */
+  --breakpoint-wide: 901px;
 }
 
 @keyframes marquee {

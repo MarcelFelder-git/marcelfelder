@@ -18,8 +18,12 @@ import type { Chapter } from "@/types";
  *
  * Bis die erste Messung da ist, steht der Wert aus dem Inhalt. Eine
  * leere Kachel waehrend der ersten Sekunde saehe aus wie ein Fehler.
+ *
+ * Exportiert, weil die kompakte Fassung dieselbe Kachel zeigt. Zwei Mal
+ * dieselbe Messung zu schreiben hiesse, dass eine von beiden irgendwann
+ * etwas anderes misst.
  */
-function LiveFps({ fallback }: { fallback: number }) {
+export function LiveFps({ fallback }: { fallback: number }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {

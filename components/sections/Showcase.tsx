@@ -59,7 +59,7 @@ export function Showcase() {
           einer Zwischenzeile statt das eines Auftakts. Das eigentliche
           Ereignis danach ist der Korridor, und der braucht keine
           Ansage. */}
-      <header className="relative px-6 py-[9vh] sm:px-10 lg:px-16">
+      <header className="relative px-6 py-[6vh] sm:px-10 lg:px-16 wide:py-[9vh]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent,rgba(var(--ground-rgb),0.95)_30%,rgba(var(--ground-rgb),0.95))]"
@@ -67,7 +67,12 @@ export function Showcase() {
         <div className="flex items-baseline gap-4 border-t border-rule pt-5">
           <p className="meta-accent shrink-0">{t.showcase.label}</p>
           <span aria-hidden className="h-px flex-1 bg-rule-soft" />
-          <p className="meta shrink-0">
+          {/* Auf einem Telefon lief dieser Satz rechts aus dem Bild:
+              die Zeile ist eine Haarlinie zwischen zwei festen Enden, und
+              "08 Stueck - vom Dashboard bis zum Klassenraum" ist dafuer
+              zu lang. Gezaehlt wird dort ohnehin sichtbar mit, jede Karte
+              traegt ihre Nummer. */}
+          <p className="meta hidden shrink-0 wide:block">
             {t.showcase.count(String(PROJECTS.length).padStart(2, "0"))}
           </p>
         </div>
@@ -85,7 +90,7 @@ export function Showcase() {
           <span className="text-accent">{t.showcase.highlight}</span>
           {t.showcase.heading.split(t.showcase.highlight)[1]}
         </h2>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-mute">
+        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-mute wide:mt-4">
           {compact
             ? t.showcase.subCompact
             : reduced
